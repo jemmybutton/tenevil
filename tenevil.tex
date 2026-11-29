@@ -39,6 +39,7 @@
  end
 \end{luacode}
 
+\IfFileExists{charactershortcuts.tex}{\input{charactershortcuts.tex}}{}
 
 \makeatletter % solution from https://tex.stackexchange.com/a/186702
 \newlength\savearrayrulewidth  
@@ -65,7 +66,7 @@
 \def\allshortcuts{}
 
 \newwrite \shortcuts
-\openout \shortcuts = charactershortcuts.tex\relax
+\immediate\openout \shortcuts = charactershortcuts.tex\relax
 
 \newwrite \characterkeys
 \immediate\openout \characterkeys = characterkeys.csv\relax
@@ -125,13 +126,14 @@
 			\parbox{\linewidth}{\tenevilfont\fontsize{40pt}{40pt}\selectfont\fontchar{##1}}\ %
 			\global\expandafter\def\csname\curname\endcsname{{\tenevilfont\selectfont\fontchar{##1}}}%
 			\global\expandafter\def\expandafter\allchars\expandafter{\allchars{ }\tenevilfont\fontsize{40pt}{40pt}\selectfont\fontchar{##1}}%
+			\global\edef\currentCharacterRomNum{\roman{charvariantcounter}}%
 			\IfNoValueTF{#3}{}{%
 				\ifnum\value{charvariantcounter} = 1%
 					\label{glyph:#3}%
-					\write\shortcuts{\string\def\expandafter\string\csname TenevilGlyph#3\endcsname{##1}}%
+					\immediate\write\shortcuts{\string\def\expandafter\string\csname TenevilGlyph#3\endcsname{##1}}%
 				\else%
-					\label{glyph:#3\roman{charvariantcounter}}%
-					\write\shortcuts{\string\def\expandafter\string\csname TenevilGlyph#3\endcsname\roman{charvariantcounter}{##1}}%
+					\label{glyph:#3\currentCharacterRomNum}%
+					\immediate\write\shortcuts{\string\def\expandafter\string\csname TenevilGlyph#3\endcsname\currentCharacterRomNum{##1}}%
 				\fi%
 			}%
 			\parbox{\linewidth}{\tiny%
@@ -189,8 +191,6 @@
 }
 
 \ExplSyntaxOff
-
-\IfFileExists{charactershortcuts.tex}{\input{charactershortcuts.tex}}{}
 
 %
 %	первый опциональный аргумент — найден ли этот знак, написанный рукой Тыневиля, yes/no
@@ -354,7 +354,7 @@
 	&	л \citearchive[40.2]{iea}
 	&	
 	&	l [слово напечатано] \citearchive[12.11об, 12.12об]{iea} \linebreak
-		kьlkakьt [кыԓкакыт = беззубки; слово напечатано]\currentGlyphWithAffixes{Ki}{Ki} \citearchive[7.13]{iea}
+		kьlkakьt [кыԓкакыт = беззубки; слово напечатано]\currentGlyphWithAffixes{Kii}{Kii} \citearchive[7.13]{iea}
 		\tabularnewline \midrule 
 \tenevilglyph[yes][5][M]{*o}[1O] 
 	&	\selectedTranslations{м}
@@ -384,7 +384,7 @@
 	&	ч, с \citearchive[40.3]{iea} \linebreak
 		СССР \currentGlyphWithAffixes{}{C,C,R} \citearchive[40.4]{iea}
 	&	
-	&	kluç \currentGlyphWithAffixes{Ki,L}{} \citearchive[7.2]{iea} \linebreak
+	&	kluç \currentGlyphWithAffixes{Kii,L}{} \citearchive[7.2]{iea} \linebreak
 		СССР [слово напечатано] \currentGlyphWithAffixes{}{C,C,R} \citearchive[44.9]{iea}
 		\tabularnewline \midrule 
 \tenevilglyph[yes][5][T]{*cT}[1C] 
@@ -1065,7 +1065,7 @@
 	&	
 	&	
 	& 	lьmьnkь [ԓымынкы = повсюду, всюду, везде] \citearchive[2.2об]{ili} \linebreak % ilispread:2.2
-		gemge-nutek [гэмгэнутэк = во всех странах; слово напечатано] \currentGlyphWithAffixes{nutenut,Ki}{} \citearchive[12.18об]{iea} 
+		gemge-nutek [гэмгэнутэк = во всех странах; слово напечатано] \currentGlyphWithAffixes{nutenut,Kii}{} \citearchive[12.18об]{iea} 
 		\tabularnewline \midrule
 \tenevilglyph[yes][3]{o_q-q}[1O] 
 	&	\selectedTranslations{кэтэм}[именно][precisely]
@@ -1388,7 +1388,7 @@
 		еес [есть] \citearchive[33.4]{iea} \linebreak
 		warkьn [ѵarkьn, варкын] \citearchive[2.21об]{ili} \linebreak % ilispread:2.21
 		nьtwaqen [нытваӄэн = был] \currentGlyphWithAffixes{}{A,N} \citearchive[2.7об]{ili} \linebreak % ilispread:2.7
-		нытваген [нытваӄэн] \currentGlyphWithAffixes{}{U,Q} \citearchive[41.8]{iea} \linebreak 
+		нытваген [нытваӄэн] \currentGlyphWithAffixes{}{W,Q} \citearchive[41.8]{iea} \linebreak 
 		nьtwaqenat [нытваӄэнат = были] \currentGlyphWithAffixes{}{A,T} \citearchive[26.40об]{iea} \linebreak
 		mьtьtwa \currentGlyphWithAffixes{M,T}{A} \citearchive[27.18об]{iea} \linebreak % TODO: нужен перевод
 		warkьt [варкыт = имеются] \currentGlyphWithAffixes{}{T} \citearchive[1.2, 2.20]{ili} \linebreak % ilispread:1.2, ilispread:2.19
@@ -3566,7 +3566,8 @@
 	&	кликликкин [ӄԓиӄӄԓиккин = четыреста], 400, четыреста \citearchive[40.122]{iea} 
 	&	
 	& 	\citearchive[25.2]{iea} \linebreak
-		400 — qlik-qlikkin [ӄԓиӄӄԓиккин; слово напечатано] \citearchive[12.19]{iea}
+		400 — qlik-qlikkin [ӄԓиӄӄԓиккин; слово напечатано] \citearchive[12.19]{iea} \linebreak
+		400 \citearchive[74.7об]{iea}
 		\tabularnewline \midrule
 \tenevilglyph[yes][5]{i_b_s_j_B-}[1B1B1S1J][tausynii-vireq] 
 	&	\selectedTranslations{2000}
@@ -3613,7 +3614,7 @@
 	&	
 	&	
 	&	
-	& 	300 \citearchive[12.2,12.21]{iea}
+	& 	300 \citearchive[12.2,12.21,74.9об]{iea}
 		\tabularnewline \midrule
 \tenevilglyph[yes][4]{o_q_q_l_2oI_jF_j,TD_l_2oI_jF_j}[3O1J-3O1J1S,2O1J-2O1J1S][myngytqlekken-vyroq,myngytqlekken-vyroqii] 
 	&	\selectedTranslations{600}
@@ -3660,7 +3661,7 @@
 		~[80] \currentGlyphWithAffixes[2]{}{} \citearchive[21.18об]{iea} \linebreak
 		80 \currentGlyphWithAffixes[2]{}{} \citearchive[20.1об]{iea}
 		\tabularnewline \midrule
-\tenevilglyph[yes][4]{o_c_T_2oI_jF_j,c_T_2oI_jF_j,c_T_SZ_j}[3O1C1J-3O1C1J1S,2O1C1J-2O1C1J1S,1S1C1J][myngytqlekken-vyraq,myngytqlekken-vyraqii,vyraqii] 
+\tenevilglyph[yes][4][Ndccc]{o_c_T_2oI_jF_j,c_T_2oI_jF_j,c_T_SZ_j}[3O1C1J-3O1C1J1S,2O1C1J-2O1C1J1S,1S1C1J][myngytqlekken-vyraq,myngytqlekken-vyraqii,vyraqii] 
 	&	\selectedTranslations{800}
 	&	800 \cite{lavrov1969}
 	&	н'ыроча мынгытклеккэн [ӈырача мынгытӄԓеккэн], 800, восемьсот \citearchive[40.122]{iea} % н'ыроча похоже на опечатку
@@ -3668,7 +3669,7 @@
 	& 	\citearchive[25.4]{iea} \linebreak
 		800 \citearchive[25.4об]{iea} \linebreak
 		800 \currentGlyphWithAffixes[2]{}{} \citearchive[32.5]{iea} \linebreak
-		903 \currentGlyphWithAffixes[3]{}{mytlyvqlekkeni,vyroqi} \citearchive[74.6об]{iea}
+		903 \currentGlyphWithAffixes[3]{}{mytlyvqlekkenii,vyroqii} \citearchive[74.6об]{iea}
 		\tabularnewline \midrule
 \tenevilglyph[yes][4]{i_b_s_j_c_T}[1B1S1C1J][tausynii-vyraqii] 
 	&	\selectedTranslations{4000}
@@ -3734,12 +3735,13 @@
 		6 \citearchive[11.2об,35.4об]{iea} \linebreak
 		26 \currentGlyphWithAffixes[2]{qlikkin}{} \citearchive[20.34об]{iea} 
 		\tabularnewline \midrule
-\tenevilglyph[yes][5]{o-_q_jF_jT-q_j}[1O1J1Q-1O1J1B2Q][ynnanmytlyven-Xqlikkin] 
+\tenevilglyph[yes][5]{o-_q_jF_jT-q_j,i-jT-q_'_j}[1O1J1Q-1O1J1B2Q,0B1Q1J-1B1Q1J][ynnanmytlyven-Xqlikkin,ynnanmytlyvenii-Xqlikkin] 
 	&	\selectedTranslations{120}
 	&	
 	&	120, мытлын'клеккэн кликкин [мытԓыӈӄԓеккэн ӄԓиккин], сто двадцать \citearchive[40.45]{iea}
 	&	
-	& 	120 \citearchive[34.20об,57.6]{iea}
+	& 	120 \citearchive[34.20об,57.6]{iea} \linebreak
+		9022 [922] \currentGlyphWithAffixes[2]{Ndccciii}{vireq} \citearchive[74.6об]{iea}
 		\tabularnewline \midrule
 \tenevilglyph[yes][4]{i_b_s_j_o-_q_jF_jT-q}[1O1B1S1J1Q-1O2B1S1J2Q][tausynii-ynnanmytlyven] 
 	&	\selectedTranslations{6000}
@@ -3791,6 +3793,7 @@
 		вочым [восемь] 8 \citearchive[30.3]{iea} \linebreak
 		восым [восемь] 8 \citearchive[34.11]{iea} \linebreak
 		8 [напечатано] \currentGlyphWithAffixes[2]{}{} \citearchive[12.14]{iea} \linebreak
+		8 \currentGlyphWithAffixes[2]{}{} \citearchive[74.6об]{iea} \linebreak
 		8—am-ŋьrootken [амӈырооткэн; слово напечатано] \citearchive[12.17об]{iea} \linebreak
 		восмое [восьмое] \currentGlyphWithAffixes{}{Q,A}[34.19]
 		\tabularnewline \midrule
@@ -5973,7 +5976,7 @@
 	&	тымкытым, кочка \citearchive[40.98]{iea}
 	&	tьmkьtьm [тымкытым = кочка] \cite[л. 64 об.]{spbfaran79}
 	&	\citearchive[19.18]{iea} \linebreak
-		tьmkьtkьnьk [тымкыткынык =  на кочке; слово напечатано] \currentGlyphWithAffixes{}{Ki} \citearchive[12.12]{iea} % TODO: уточнить перевод
+		tьmkьtkьnьk [тымкыткынык =  на кочке; слово напечатано] \currentGlyphWithAffixes{}{Kii} \citearchive[12.12]{iea} % TODO: уточнить перевод
 		\tabularnewline \midrule 
 \tenevilglyph[yes][3]{o-z-o}[2O1Z] 
 	&	\selectedTranslations{пиԓгын}[горло][throat]
@@ -6089,7 +6092,7 @@
 		в «макасен» [магазин] \citearchive[32.14]{iea} \linebreak
 		в «макачйн» [магазин] \citearchive[32.15]{iea} \linebreak
 		weleunwk [вэԓевванвык = на рынке] \currentGlyphWithAffixes{}{T} \citearchive[1.18об]{ili} \linebreak % ilispread:1.19
-		kunnin [куннин; слово напечатано] \currentGlyphWithAffixes{}{Ki} \citearchive[12.12]{iea} \linebreak 
+		kunnin [куннин; слово напечатано] \currentGlyphWithAffixes{}{Kii} \citearchive[12.12]{iea} \linebreak 
 		kunnin [куннин; слово напечатано] \currentGlyphWithAffixes{}{N} \citearchive[12.15]{iea} \linebreak 
 		nerkeukьn [= покупаются; слово напечатано] \currentGlyphWithAffixes{}{N} \citearchive[12.15]{iea} \linebreak
 		велытколаула [веԓыткъоԓявыԓя = торговцем] \currentGlyphWithAffixes{}{qlawyl,L,A}  \citearchive[41.13об]{iea} % TODO: уточнить написание
