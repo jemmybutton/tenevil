@@ -125,7 +125,7 @@
 			}%
 			\parbox{\linewidth}{\tenevilfont\fontsize{40pt}{40pt}\selectfont\fontchar{##1}}\ %
 			\global\expandafter\def\csname\curname\endcsname{{\tenevilfont\selectfont\fontchar{##1}}}%
-			\global\expandafter\def\expandafter\allchars\expandafter{\allchars{ }\tenevilfont\fontsize{40pt}{40pt}\selectfont\fontchar{##1}}%
+			\global\expandafter\def\expandafter\allchars\expandafter{\allchars{ }\tenevilfont\fontsize{40pt}{40pt}\selectfont\fontchar{##1}\ }%
 			\global\edef\currentCharacterRomNum{\roman{charvariantcounter}}%
 			\IfNoValueTF{#3}{}{%
 				\ifnum\value{charvariantcounter} = 1%
@@ -3711,11 +3711,12 @@
 	& 	~[500] \citearchive[17.30]{iea}
 		\tabularnewline \midrule
 \tenevilglyph[yes][4]{oI_2j_2oI_jF_j}[3O3J-3O3J1S][myngytqlekken-mytlyven] 
-	&	\selectedTranslations{1000}
+	&	\selectedTranslations*{1000}
 	&	
 	&
 	&	
-	& 	10013 [1013] \currentGlyphWithAffixes{}{myngytken,vyroq} \citearchive[7.7об]{iea}
+	& 	\citearchive[74.9об]{iea}
+		%10013 [1013] \currentGlyphWithAffixes{}{myngytken,vyroq} \citearchive[7.7об]{iea}
 		\tabularnewline \midrule
 \tenevilglyph[yes][4]{i_b_s_j_oI_2j,i_b_s_j_2j}[1O1B1S3J,1B1S3J][tausynii-mytlyven,tausynii-mytlyvenii] 
 	&	\selectedTranslations{5000}
